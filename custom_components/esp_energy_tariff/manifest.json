@@ -1,0 +1,10 @@
+{
+  "domain": "esp_energy_tariff",
+  "name": "ESP电表换算（重庆阶梯电价）",
+  "codeowners": ["@workbuddy"],
+  "config_flow": true,
+  "dependencies": ["lovelace"],
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "version": "1.0.0"
+}

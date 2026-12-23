@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ESP 电表换算集成",
+        "description": "统计今日/月/年用电量，并按重庆居民阶梯电价换算电费。用网络时间（HA 系统时间）确定日期，重启不漏记电量。",
+        "data": {
+          "name": "名称",
+          "today_entity": "今日用电量实体（ESP，每日归零）",
+          "total_entity": "总用电量实体（ESP，累计不归零，用于漏记补算）",
+          "yesterday_entity": "昨日用电量实体（可选，交叉校验）",
+          "tariff_mode": "电价方案",
+          "calc_mode": "计价方式"
+        }
+      },
+      "price": {
+        "title": "自定义阶梯电价",
+        "data": {
+          "tier1_limit": "一档年电量上限（度）",
+          "tier2_limit": "二档年电量上限（度）",
+          "tier1_price": "一档电价（元/度）",
+          "tier2_price": "二档电价（元/度）",
+          "tier3_price": "三档电价（元/度）"
+        }
+      }
+    },
+    "error": {},
+    "abort": {}
+  },
+  "entity": {
+    "sensor": {
+      "today_usage": {
+        "name": "今日用电量"
+      },
+      "yesterday_usage": {
+        "name": "昨日用电量"
+      },
+      "yesterday_cost": {
+        "name": "昨日电费"
+      },
+      "month_usage": {
+        "name": "本月累计用电"
+      },
+      "last_month_usage": {
+        "name": "上月用电量"
+      },
+      "year_usage": {
+        "name": "本年累计用电"
+      },
+      "today_cost": {
+        "name": "今日电费"
+      },
+      "month_cost": {
+        "name": "本月电费"
+      },
+      "last_month_cost": {
+        "name": "上月电费"
+      },
+      "year_cost": {
+        "name": "本年电费"
+      },
+      "unit_price": {
+        "name": "当前电价"
+      },
+      "tier": {
+        "name": "当前阶梯"
+      },
+      "peak_usage": {
+        "name": "今日峰段用电量"
+      },
+      "valley_usage": {
+        "name": "今日谷段用电量"
+      },
+      "flat_usage": {
+        "name": "今日平段用电量"
+      },
+      "month_peak_usage": {
+        "name": "本月峰段用电量"
+      },
+      "month_valley_usage": {
+        "name": "本月谷段用电量"
+      },
+      "month_flat_usage": {
+        "name": "本月平段用电量"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ESP电表换算（重庆阶梯电价）",
+  "render_readme": true,
+  "content_in_root": false,
+  "zip_release": false,
+  "homeassistant": "2024.8.0"
+}
