@@ -10,17 +10,19 @@
 - **防漏记账本**：每 30 秒采样，用「总用电量」单调累计读数校核并补算 HA 重启/关机期间漏记的日期；每日快照保留 400 天。
 - **内置用电看板**：安装即自动同步卡片 JS、注册 Lovelace 资源、创建侧边栏「用电看板」；看板统计全部来自本集成账本，与实体口径一致；包含 24 小时柱状图、近 10 天电费、近 12 个月用电。已有看板配置不会被覆盖。
 
-## 安装
+## 安装（HACS 自定义仓库）
 
-### HACS（推荐）
+1. 打开 HACS → 集成 → 右上角「⋮」→ **自定义存储库**
+2. 仓库地址填：`https://github.com/289694285/ha-esp-energy-tariff`
+3. 类别选择：**集成（Integration）** → 添加
+4. 回到 HACS 集成页，搜索「**ESP电表换算（重庆阶梯电价）**」→ 下载 → 重启 Home Assistant
+5. 设置 → 设备与服务 → 添加集成 → 搜索「ESP电表换算」开始配置
 
-1. HACS → 集成 → 右上角三点 → 自定义存储库
-2. 填入 `https://github.com/289694285/ha-esp-energy-tariff`，类别选择「集成」
-3. 搜索「ESP电表换算」并安装，重启 Home Assistant
+> 本仓库已按 HACS 规范配置 `hacs.json` 与 `zip_release`，HACS 会直接安装 Release 中的 `ha-esp-energy-tariff-v1.0.1.zip`，后续升级也可在 HACS 内一键完成。
 
-### 手动安装
+### 手动安装（备选）
 
-下载 Release 中的 `ha-esp-energy-tariff-v1.0.0.zip`，解压后把 `custom_components/esp_energy_tariff` 放到 HA 配置目录，重启 Home Assistant。
+下载 Release 中的 `ha-esp-energy-tariff-v1.0.1.zip`，解压后把 `custom_components/esp_energy_tariff` 放到 HA 配置目录，重启 Home Assistant。
 
 ## 配置
 
