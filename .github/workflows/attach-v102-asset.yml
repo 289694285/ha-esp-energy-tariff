@@ -1,0 +1,20 @@
+name: Attach v1.0.2 release asset
+on:
+  release:
+    types: [published]
+
+jobs:
+  attach:
+    if: github.event.release.tag_name == 'v1.0.2'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode zip and upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          base64 -d assets/ha-esp-energy-tariff-v1.0.2.zip.b64 > ha-esp-energy-tariff-v1.0.2.zip
+          gh release upload "$TAG" ha-esp-energy-tariff-v1.0.2.zip --clobber
