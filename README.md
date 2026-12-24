@@ -18,11 +18,11 @@
 4. 回到 HACS 集成页，搜索「**ESP电表换算（重庆阶梯电价）**」→ 下载 → 重启 Home Assistant
 5. 设置 → 设备与服务 → 添加集成 → 搜索「ESP电表换算」开始配置
 
-> 本仓库已按 HACS 规范配置 `hacs.json` 与 `zip_release`，HACS 会直接安装 Release 中的 `ha-esp-energy-tariff-v1.0.1.zip`，后续升级也可在 HACS 内一键完成。
+> 本仓库已按 HACS 规范配置 `hacs.json` 与 `zip_release`，HACS 会直接安装 Release 中的 `ha-esp-energy-tariff-v1.0.2.zip`，后续升级也可在 HACS 内一键完成。
 
 ### 手动安装（备选）
 
-下载 Release 中的 `ha-esp-energy-tariff-v1.0.1.zip`，解压后把 `custom_components/esp_energy_tariff` 放到 HA 配置目录，重启 Home Assistant。
+下载 Release 中的 `ha-esp-energy-tariff-v1.0.2.zip`，解压后把 `custom_components/esp_energy_tariff` 放到 HA 配置目录，重启 Home Assistant。
 
 ## 配置
 
