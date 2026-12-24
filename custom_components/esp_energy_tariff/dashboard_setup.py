@@ -119,6 +119,8 @@ async def _async_build_dashboard_config(
     weather_ids = hass.states.async_entity_ids("weather")
     weather_entity = weather_ids[0] if weather_ids else "weather.jiang_bei"
 
+    # 面板视图（panel: True）只渲染第一张卡片；espower-card 已内置
+    # 今日 24 小时 / 近 10 个月 / 近 10 天三张柱状图，无需再叠加 history-graph。
     cards: list[dict[str, Any]] = [
         {
             "type": "custom:espower-card",
@@ -133,26 +135,6 @@ async def _async_build_dashboard_config(
             "e_total_fee": eid("year_cost"),
             **esp_mapping,
         },
-        {
-            "type": "history-graph",
-            "title": "📈 用电量趋势（今日 / 昨日 / 上月 / 本月 / 本年）",
-            "entities": [
-                eid("today_usage"), eid("yesterday_usage"),
-                eid("last_month_usage"), eid("month_usage"), eid("year_usage"),
-            ],
-            "hours_to_show": 24,
-            "refresh_interval": 60,
-        },
-        {
-            "type": "history-graph",
-            "title": "💰 电费趋势（今日 / 昨日 / 上月 / 本月 / 本年）",
-            "entities": [
-                eid("today_cost"), eid("yesterday_cost"),
-                eid("last_month_cost"), eid("month_cost"), eid("year_cost"),
-            ],
-            "hours_to_show": 24,
-            "refresh_interval": 60,
-        },
     ]
     return {
         "title": DASHBOARD_TITLE,
@@ -166,6 +148,45 @@ async def _async_build_dashboard_config(
             }
         ],
     }
+
+
+# 早期默认配置里附带的两张被面板视图隐藏的重复趋势图
+_LEGACY_GRAPH_TITLES = (
+    "📈 用电量趋势（今日 / 昨日 / 上月 / 本月 / 本年）",
+    "💰 电费趋势（今日 / 昨日 / 上月 / 本月 / 本年）",
+)
+
+
+async def _async_cleanup_legacy_panel_graphs(config_obj: Any) -> None:
+    """升级时清理面板视图里被隐藏且与卡片内置图表重复的历史趋势图。
+
+    只删除标题完全匹配的默认 history-graph，不动用户自行添加/编辑的卡片。
+    """
+    try:
+        conf = await config_obj.async_load(False)
+    except Exception:  # noqa: BLE001 - 尚无配置
+        return
+    if not isinstance(conf, dict):
+        return
+    changed = False
+    for view in conf.get("views") or []:
+        if not isinstance(view, dict) or view.get("panel") is not True:
+            continue
+        cards = view.get("cards") or []
+        kept = [
+            c for c in cards
+            if not (
+                isinstance(c, dict)
+                and c.get("type") == "history-graph"
+                and c.get("title") in _LEGACY_GRAPH_TITLES
+            )
+        ]
+        if len(kept) != len(cards):
+            view["cards"] = kept
+            changed = True
+    if changed:
+        await config_obj.async_save(conf)
+        _LOGGER.info("Cleaned legacy hidden history-graph cards from panel view")
 
 
 async def async_setup_dashboard(
@@ -248,3 +269,5 @@ async def async_setup_dashboard(
         conf = await _async_build_dashboard_config(hass, entry, coordinator)
         await config_obj.async_save(conf)
         _LOGGER.info("Saved default dashboard config for %s", DASHBOARD_URL_PATH)
+    else:
+        await _async_cleanup_legacy_panel_graphs(config_obj)
